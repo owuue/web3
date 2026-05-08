@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Responsive Bag Website</title>
+        <link rel="stylesheet" href="style.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"
+        />
+    </head>
+    <body>
+        <header>
+            <a href="#" class="logo"><i class="bx bxs-shopping-bag"></i>Bag</a>
+            <i class="bx bx-menu" id="menu-icon"></i>
+            <ul class="navbar">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+            </ul>
+
+            <div class="header-icon">
+                <i class="bx bx-search" id="search-icon"></i>
+                <i class="bx bx-user" id="user-icon"></i>
+
+                <div class="cart-wrapper" id="cart-wrapper">
+                    <i class="bx bxs-cart-alt" id="cart-icon"><span>0</span></i>
+
+                    <div class="cart-dropdown" id="cart-dropdown">
+                        <h3>Ваш кошик</h3>
+                        <div class="cart-items" id="cart-items-container">
+                            <p>Кошик поки що порожній.</p>
+                        </div>
+                        <div class="cart-total" id="cart-total">
+                            Разом: $0.00
+                        </div>
+                        <a
+                            href="#"
+                            class="btn checkout-btn"
+                            onclick="alert('Замовлення відправлено!')"
+                            >Відправити замовлення</a
+                        >
+                    </div>
+                </div>
+            </div>
+            <div class="search-box">
+                <input type="search" placeholder="Search here..." />
+            </div>
+        </header>
+
+        <section class="home-slider" id="home">
+            <div class="slider-container">
+                <div class="slide active">
+                    <div class="home-text">
+                        <h3>Fashion Bag</h3>
+                        <h1>
+                            Look <span>Stylish</span> <br /><span>Be</span>
+                            Stylish
+                        </h1>
+                        <p>
+                            Оновіть свій гардероб з нашими найновішими моделями.
+                            Найкращий вибір для вас.
+                        </p>
+                        <a href="#products" class="btn">Купити зараз</a>
+                    </div>
+                    <div class="home-img">
+                        <img src="img/home.png" alt="Сумка 1" />
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="home-text">
+                        <h3>Літня пропозиція</h3>
+                        <h1>
+                            Знижки до <span>50%</span> <br />на
+                            <span>Всі</span> Сумки
+                        </h1>
+                        <p>
+                            Встигніть придбати улюблені моделі за супер ціною до
+                            кінця місяця.
+                        </p>
+                        <a href="#products" class="btn">До каталогу</a>
+                    </div>
+                    <div class="home-img">
+                        <img src="img/p2.png" alt="Сумка 2" />
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev-btn">
+                <i class="bx bx-chevron-left"></i>
+            </button>
+            <button class="slider-btn next-btn">
+                <i class="bx bx-chevron-right"></i>
+            </button>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-img">
+                <img src="img/about.png" alt="About Us" />
+            </div>
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>
+                    Ici, nous ne volons pas l'argent des gens, nous ne vendons
+                    que des produits honnêtes et rien de plus.
+                </p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+        </section>
+
+        <section class="products" id="products">
+            <div class="heading">
+                <h2>Our Popular Products</h2>
+            </div>
+            <div class="controls-panel">
+                <div id="category-filters" class="category-filters"></div>
+                <div class="sort-price-box">
+                    <select id="sort-select">
+                        <option value="none">Сортування</option>
+                        <option value="price-asc">Ціна: за зростанням</option>
+                        <option value="price-desc">Ціна: за спаданням</option>
+                        <option value="name-asc">Назва: А-Я</option>
+                        <option value="name-desc">Назва: Я-А</option>
+                    </select>
+                    <input type="number" id="min-price" placeholder="Мін. $" />
+                    <input type="number" id="max-price" placeholder="Макс. $" />
+                    <button id="apply-price-btn" class="btn filter-btn">
+                        Шукати
+                    </button>
+                </div>
+            </div>
+            <div class="products-container" id="catalog-container"></div>
+        </section>
+
+        <section class="news" id="news">
+            <div class="heading">
+                <h2>Останні Новини</h2>
+            </div>
+            <div class="news-layout">
+                <aside class="news-sidebar" id="news-sidebar"></aside>
+                <div class="news-main" id="news-main">
+                    <div class="news-placeholder">
+                        Виберіть новину зі списку зліва, щоб прочитати її
+                        повністю.
+                    </div>
+                </div>
+            </div>
+            <button id="load-more-news" class="btn load-more-btn">
+                Більше новин
+            </button>
+        </section>
+
+        <section class="analytics" id="analytics">
+            <div class="heading">
+                <h2>Аналітика популярності</h2>
+                <p style="margin-top: 10px; color: var(--text-muted)">
+                    Графіки будуються на основі поточних відфільтрованих товарів
+                    у каталозі.
+                </p>
+            </div>
+            <div class="chart-controls">
+                <label for="chart-type">Виберіть тип графіка: </label>
+                <select id="chart-type">
+                    <option value="pie">Кругова діаграма</option>
+                    <option value="bar">Гістограма</option>
+                    <option value="line">Графік (Лінія)</option>
+                </select>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="myCanvas" width="600" height="400"></canvas>
+            </div>
+        </section>
+
+        <section class="footer">
+            <div class="footer-box">
+                <a href="#" class="logo"
+                    ><i class="bx bxs-shopping-bag"></i>Bag</a
+                >
+                <p>Si vous appelez, je serai ravi de voir l'appel manqué.</p>
+                <div class="social">
+                    <a href="https://youtu.be/QDia3e12czc?si=cC1oMi1vAE55fESf"
+                        ><i class="bx bxl-facebook"></i
+                    ></a>
+                    <a href="https://youtu.be/QDia3e12czc?si=cC1oMi1vAE55fESf"
+                        ><i class="bx bxl-twitter"></i
+                    ></a>
+                    <a href="https://youtu.be/QDia3e12czc?si=cC1oMi1vAE55fESf"
+                        ><i class="bx bxl-instagram"></i
+                    ></a>
+                    <a href="https://youtu.be/QDia3e12czc?si=cC1oMi1vAE55fESf"
+                        ><i class="bx bxl-youtube"></i
+                    ></a>
+                </div>
+            </div>
+            <div class="footer-box">
+                <h3>Support</h3>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Help</a></li>
+                <li><a href="#">Return Policy</a></li>
+            </div>
+            <div class="footer-box contact">
+                <h3>Contact</h3>
+                <span
+                    ><i class="bx bxs-map"></i>Zasravna City, Ukraine
+                    59400</span
+                >
+                <span><i class="bx bxs-phone"></i>+380993335219</span>
+                <span
+                    ><i class="bx bxs-envelope"></i
+                    >nespammingemail@spam.com</span
+                >
+            </div>
+
+            <div class="modal-overlay" id="auth-modal">
+                <div class="modal-content">
+                    <span class="close-modal" id="close-modal">&times;</span>
+                    <h2>Авторизація</h2>
+                    <form action="">
+                        <input type="email" placeholder="Ваш Email" required />
+                        <input type="password" placeholder="Пароль" required />
+                        <button type="submit" class="btn login-btn">
+                            Увійти
+                        </button>
+                    </form>
+                    <p class="switch-form">
+                        Немає акаунту? <a href="#">Зареєструватись</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="copyright">
+            <p>Devil Never Cry</p>
+        </div>
+
+        <button id="scroll-top-btn" class="scroll-top-btn">
+            <i class="bx bx-chevron-up"></i>
+        </button>
+        <script src="trash.js"></script>
+        <script src="news.js"></script>
+        <script src="main.js"></script>
+    </body>
+</html>
